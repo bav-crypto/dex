@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEX Knowledge Assessment | Team Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-card { transition: all 0.18s ease; }
+    .option-card:hover { transform: translateY(-1px); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold shadow-sm">
+          DEX
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 tracking-tight text-base sm:text-lg block leading-none">DEX Knowledge Quiz</span>
+          <span class="text-[11px] text-slate-500 font-medium">Digital Employee Experience</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openShareModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+          Share / QR
+        </button>
+        <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- VIEW 1: WELCOME SCREEN -->
+    <section id="view-welcome" class="fade-in max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center">
+        <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-indigo-100">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">DEX Knowledge Assessment</h1>
+        <p class="text-slate-600 text-sm sm:text-base mb-6">Test your understanding of Digital Employee Experience architecture, sensors, telemetry, and workflows.</p>
+
+        <div class="grid grid-cols-3 gap-3 bg-slate-50 rounded-xl p-4 border border-slate-100 mb-7 text-center">
+          <div>
+            <div class="text-lg font-bold text-slate-900">10</div>
+            <div class="text-xs text-slate-500 font-medium">Questions</div>
+          </div>
+          <div class="border-x border-slate-200">
+            <div class="text-lg font-bold text-slate-900">~5 Min</div>
+            <div class="text-xs text-slate-500 font-medium">Duration</div>
+          </div>
+          <div>
+            <div class="text-lg font-bold text-slate-900">Instant</div>
+            <div class="text-xs text-slate-500 font-medium">Score & Review</div>
+          </div>
+        </div>
+
+        <div class="text-left mb-6">
+          <label for="participant-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Enter a Display Name / Nickname to Start</label>
+          <input type="text" id="participant-name" placeholder="e.g., Alex or TeamAlpha (No sign-in required)"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-slate-900 text-sm sm:text-base transition"
+            onkeydown="if(event.key==='Enter') startQuiz()" />
+          <p id="name-error" class="text-rose-600 text-xs font-medium mt-1.5 hidden">Please enter a display name to begin.</p>
+        </div>
+
+        <button onclick="startQuiz()" class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+          Start Quiz
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ QUESTION SCREEN -->
+    <section id="view-quiz" class="hidden fade-in max-w-2xl mx-auto">
+      <div class="mb-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 mb-2">
+          <span id="progress-label">Question 1 of 10</span>
+          <span id="participant-badge" class="text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100"></span>
+        </div>
+        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+          <div id="progress-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6"></h2>
+        <div id="options-container" class="space-y-3 mb-8"></div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition">
+            &larr; Previous
+          </button>
+          <button id="btn-next" onclick="nextQuestion()" disabled class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none shadow-sm transition">
+            Next Question &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REVIEW BEFORE SUBMIT -->
+    <section id="view-review" class="hidden fade-in max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Review Your Answers</h2>
+          <span id="review-count-badge" class="text-xs font-bold bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">10 / 10 Answered</span>
+        </div>
+        <p class="text-slate-600 text-sm mb-6">Click any question below if you want to change your selection before final submission.</p>
+
+        <div id="review-list" class="space-y-3 mb-8"></div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button onclick="editFromReview(0)" class="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            &larr; Back to Questions
+          </button>
+          <button id="btn-submit-quiz" onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            Submit Final Answers
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PARTICIPANT SCORE & EXPLANATIONS -->
+    <section id="view-result" class="hidden fade-in max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Quiz Completed!</h2>
+        <p id="result-greeting" class="text-slate-600 text-sm mb-6"></p>
+
+        <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6">
+          <div>
+            <div id="result-score" class="text-3xl font-extrabold text-indigo-600">0 / 10</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Final Score</div>
+          </div>
+          <div class="border-l border-slate-200">
+            <div id="result-percent" class="text-3xl font-extrabold text-slate-900">0%</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Accuracy</div>
+          </div>
+        </div>
+
+        <button onclick="resetForNewParticipant()" class="px-6 py-2.5 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">
+          Take Quiz Again / Next Participant
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Answer Key & Explanations</h3>
+        <div id="result-breakdown" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ADMIN DASHBOARD -->
+    <section id="view-admin" class="hidden fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Admin Results Dashboard</h1>
+          <p class="text-sm text-slate-500">Aggregated quiz analytics & question-by-question breakdown</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportCSV()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            Export CSV
+          </button>
+          <button onclick="clearAllResults()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+            Reset Data
+          </button>
+          <button onclick="goHome()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition">
+            Exit Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Metric Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Total Submissions</div>
+          <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Average Score</div>
+          <div id="stat-avg" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0%</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Correct Answers</div>
+          <div id="stat-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0 (0%)</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Incorrect Answers</div>
+          <div id="stat-incorrect" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0 (0%)</div>
+        </div>
+      </div>
+
+      <!-- Cloud Sync Configuration Banner -->
+      <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-indigo-950">Central Cloud Sync (Optional for 500-User Live Rollout)</h3>
+            <p class="text-xs text-indigo-800 mt-0.5">By default, responses save in local browser storage. Paste a Firebase Realtime Database URL below (or hardcode <code>FIREBASE_DB_URL</code> in the HTML file) to aggregate all 500 participants' phones into this dashboard in real time.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="text" id="firebase-url-input" placeholder="https://your-app.firebaseio.com" class="px-3 py-1.5 text-xs rounded-lg border border-indigo-300 bg-white w-56 outline-none" />
+            <button onclick="saveFirebaseUrl()" class="px-3 py-1.5 text-xs font-bold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question-wise Analytics -->
+      <h2 class="text-lg font-bold text-slate-900 mb-4">Question-Wise Analytics</h2>
+      <div id="admin-questions-container" class="space-y-4 mb-8"></div>
+
+      <!-- Recent Submissions Table -->
+      <h2 class="text-lg font-bold text-slate-900 mb-4">Recent Submissions Log</h2>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
+              <tr>
+                <th class="px-5 py-3">Participant</th>
+                <th class="px-5 py-3">Score</th>
+                <th class="px-5 py-3">Percentage</th>
+                <th class="px-5 py-3">Submitted At</th>
+              </tr>
+            </thead>
+            <tbody id="admin-submissions-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SHARE / QR MODAL -->
+  <div id="modal-share" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Share Quiz & QR Code</h3>
+        <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">Participants can scan this QR code or open the link below to start immediately—no sign-in required.</p>
+
+      <div id="qr-warning" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+        <strong>Local / Preview File Detected:</strong> You are currently viewing this file locally or in a private preview. Host this HTML file on a free public site (like <strong>GitHub Pages</strong> or <strong>app.netlify.com/drop</strong>) so external phones can scan the QR code!
+      </div>
+
+      <div class="flex justify-center bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-4">
+        <div id="qrcode-container"></div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Quiz URL (Edit if hosting on a custom domain)</label>
+        <div class="flex gap-2">
+          <input type="text" id="share-url-input" oninput="regenerateQR(this.value)" class="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 bg-slate-50 text-slate-800 outline-none" />
+          <button onclick="copyShareUrl()" id="btn-copy-url" class="px-3 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">Copy</button>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="downloadQR()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">Download QR (PNG)</button>
+        <button onclick="closeShareModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PASSWORD MODAL -->
+  <div id="modal-admin-auth" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-bold text-slate-900">Admin Access</h3>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">Enter the administrator password to view aggregated results and analytics.</p>
+      <input type="password" id="admin-pass-input" placeholder="Password (Default: DEXAdmin2026)"
+        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-2 outline-none focus:ring-2 focus:ring-indigo-500"
+        onkeydown="if(event.key==='Enter') verifyAdmin()" />
+      <p id="admin-pass-error" class="text-xs text-rose-600 font-medium mb-3 hidden">Incorrect password. Try again.</p>
+      <button onclick="verifyAdmin()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+        Unlock Dashboard
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURATION & QUIZ DATA (FROM UPLOADED PDF)
+    // ==========================================
+    const ADMIN_PASSWORD = "DEXAdmin2026";
+    // Optional: Paste your Firebase Realtime Database URL here (e.g., "https://your-project-default-rtdb.firebaseio.com")
+    // before uploading to GitHub Pages so all 500 users automatically sync to one central database!
+    let FIREBASE_DB_URL = localStorage.getItem("dex_firebase_url") || "";
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        question: "What is DEX?",
+        options: [
+          "a) A reactive tool that logs issues after users raise tickets",
+          "b) A proactive IT solution that continuously monitors, analyzes and improves the entire digital employee experience",
+          "c) A remote control tool for fixing endpoints",
+          "d) A patch management module"
+        ],
+        correctIndex: 1,
+        explanation: "DEX is a proactive solution that continuously monitors, analyzes and improves the digital employee experience."
+      },
+      {
+        id: 2,
+        question: "DEX is available as a standalone product on-premises.",
+        options: [
+          "a) True",
+          "b) False"
+        ],
+        correctIndex: 1,
+        explanation: "False. DEX is standalone in the cloud; on-premises it is Endpoint Central + DEX."
+      },
+      {
+        id: 3,
+        question: "An admin deployed a dashboard from Extensions, but it shows no data. Which statement is true?",
+        options: [
+          "a) The sensor is deployed automatically along with the dashboard",
+          "b) The sensor must also be deployed; it is already predefined in the console",
+          "c) Sensors are only needed for cloud deployments",
+          "d) A custom sensor must be built from scratch first"
+        ],
+        correctIndex: 1,
+        explanation: "Deploying a dashboard or anything from Extensions does not deploy the sensor; the predefined sensor must be deployed too."
+      },
+      {
+        id: 4,
+        question: "Sensors support VBScript.",
+        options: [
+          "a) True",
+          "b) False"
+        ],
+        correctIndex: 1,
+        explanation: "False. Sensors support PowerShell only."
+      },
+      {
+        id: 5,
+        question: "A customer says the experience score thresholds don't fit their organisation. What do you tell them?",
+        options: [
+          "a) The score ranges are fixed and can't be changed",
+          "b) The score ranges are predefined once the agent is installed, and they can customise them in Settings to match their own benchmarks",
+          "c) They need to raise a feature request",
+          "d) They need to reinstall the agent with a different profile"
+        ],
+        correctIndex: 1,
+        explanation: "Score ranges are predefined once the agent is installed and can be customised in Settings to each organisation's benchmarks."
+      },
+      {
+        id: 6,
+        question: "Which statement about DEX telemetry is false?",
+        options: [
+          "a) Score and insights data is collected every 10 seconds",
+          "b) The device timeline syncs every 10 minutes",
+          "c) Insights event data (application crash, application start, system crash) is posted every 90 minutes",
+          "d) The score is posted every 90 minutes, once per refresh cycle"
+        ],
+        correctIndex: 2,
+        explanation: "Insights event data is posted every hour, not every 90 minutes."
+      },
+      {
+        id: 7,
+        question: "Does DEX support direct integrations with Intune or ITSM tools?",
+        options: [
+          "a) Yes, native integrations with all major ITSM tools",
+          "b) No direct integrations yet, but the EndpointCentral DEX browser extension shows the device experience score and details inside those tools",
+          "c) Only through a paid API add-on",
+          "d) Only for on-premises customers"
+        ],
+        correctIndex: 1,
+        explanation: "There are no direct integrations yet; the browser extension from the Chrome Web Store shows the data inside those tools, with the agent installed."
+      },
+      {
+        id: 8,
+        question: "How many Zia credits is each organization allocated by default?",
+        options: [
+          "a) 1,000",
+          "b) 5,000",
+          "c) 10,000",
+          "d) 20,000"
+        ],
+        correctIndex: 2,
+        explanation: "Each organization is allocated 10,000 credits."
+      },
+      {
+        id: 9,
+        question: "A custom dashboard can display up to how many custom reports?",
+        options: [
+          "a) 10",
+          "b) 15",
+          "c) 20",
+          "d) 25"
+        ],
+        correctIndex: 2,
+        explanation: "A custom dashboard can display up to 20 custom reports."
+      },
+      {
+        id: 10,
+        question: "Alert-triggered workflows are supported on Mac.",
+        options: [
+          "a) True",
+          "b) False"
+        ],
+        correctIndex: 1,
+        explanation: "False. Alert-triggered workflows (deployed in Trigger mode) are supported on Windows endpoints only."
+      }
+    ];
+
+    // ==========================================
+    // STATE MANAGEMENT
+    // ==========================================
+    let participantName = "";
+    let currentIndex = 0;
+    let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+    function showView(viewId) {
+      ["view-welcome", "view-quiz", "view-review", "view-result", "view-admin"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      showView("view-welcome");
+    }
+
+    // ==========================================
+    // QUIZ FLOW
+    // ==========================================
+    function startQuiz() {
+      const input = document.getElementById("participant-name");
+      const name = input.value.trim();
+      if (!name) {
+        document.getElementById("name-error").classList.remove("hidden");
+        input.focus();
+        return;
+      }
+      document.getElementById("name-error").classList.add("hidden");
+      participantName = name;
+      currentIndex = 0;
+      userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+      document.getElementById("participant-badge").textContent = participantName;
+      renderQuestion();
+      showView("view-quiz");
+    }
+
+    function renderQuestion() {
+      const q = QUIZ_QUESTIONS[currentIndex];
+      const total = QUIZ_QUESTIONS.length;
+      document.getElementById("progress-label").textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById("progress-bar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById("question-text").textContent = `${q.id}. ${q.question}`;
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = userAnswers[currentIndex] === idx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `option-card w-full text-left p-4 rounded-xl border-2 flex items-center gap-3.5 ${
+          isSelected
+            ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold"
+            : "border-slate-200 bg-white hover:border-indigo-300 text-slate-800"
+        }`;
+        btn.onclick = () => selectOption(idx);
+
+        const radio = document.createElement("div");
+        radio.className = `w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+          isSelected ? "border-indigo-600 bg-indigo-600" : "border-slate-300"
+        }`;
+        if (isSelected) {
+          radio.innerHTML = `<div class="w-2 h-2 rounded-full bg-white"></div>`;
+        }
+
+        const label = document.createElement("span");
+        label.className = "text-sm sm:text-base leading-snug";
+        label.textContent = optText;
+
+        btn.appendChild(radio);
+        btn.appendChild(label);
+        container.appendChild(btn);
+      });
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.disabled = userAnswers[currentIndex] === null;
+      nextBtn.textContent = currentIndex === total - 1 ? "Review Answers →" : "Next Question →";
+    }
+
+    function selectOption(optionIdx) {
+      userAnswers[currentIndex] = optionIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (userAnswers[currentIndex] === null) return;
+      if (currentIndex < QUIZ_QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        renderReviewScreen();
+        showView("view-review");
+      }
+    }
+
+    function renderReviewScreen() {
+      const list = document.getElementById("review-list");
+      list.innerHTML = "";
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      document.getElementById("review-count-badge").textContent = `${answeredCount} / ${QUIZ_QUESTIONS.length} Answered`;
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const chosenIdx = userAnswers[idx];
+        const chosenText = chosenIdx !== null ? q.options[chosenIdx] : "Not answered";
+        const item = document.createElement("div");
+        item.className = "p-4 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/60 cursor-pointer transition flex items-start justify-between gap-4";
+        item.onclick = () => editFromReview(idx);
+        item.innerHTML = `
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase mb-0.5">Question ${q.id}</div>
+            <div class="text-sm font-semibold text-slate-900 mb-1">${q.question}</div>
+            <div class="text-xs font-medium text-indigo-700">Selected: ${chosenText}</div>
+          </div>
+          <span class="text-xs font-semibold text-indigo-600 shrink-0 underline">Edit</span>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function editFromReview(idx) {
+      currentIndex = idx;
+      renderQuestion();
+      showView("view-quiz");
+    }
+
+    // ==========================================
+    // SUBMISSION & STORAGE
+    // ==========================================
+    async function submitQuiz() {
+      const btn = document.getElementById("btn-submit-quiz");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctIndex) score++;
+      });
+      const percentage = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+
+      const record = {
+        id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        name: participantName,
+        answers: [...userAnswers],
+        score: score,
+        total: QUIZ_QUESTIONS.length,
+        percentage: percentage,
+        timestamp: new Date().toISOString()
+      };
+
+      // Save locally
+      const existing = JSON.parse(localStorage.getItem("dex_quiz_submissions") || "[]");
+      existing.push(record);
+      localStorage.setItem("dex_quiz_submissions", JSON.stringify(existing));
+
+      // Save to Firebase if configured
+      if (FIREBASE_DB_URL) {
+        try {
+          const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+          await fetch(`${cleanUrl}/submissions.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(record)
+          });
+        } catch (err) {
+          console.warn("Cloud sync failed, saved locally:", err);
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Submit Final Answers";
+      renderResultScreen(record);
+      showView("view-result");
+    }
+
+    function renderResultScreen(record) {
+      document.getElementById("result-greeting").textContent = `Great effort, ${record.name}! Here is your performance summary.`;
+      document.getElementById("result-score").textContent = `${record.score} / ${record.total}`;
+      document.getElementById("result-percent").textContent = `${record.percentage}%`;
+
+      const breakdown = document.getElementById("result-breakdown");
+      breakdown.innerHTML = "";
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const chosen = record.answers[idx];
+        const isCorrect = chosen === q.correctIndex;
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-xl border ${isCorrect ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40"}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold uppercase ${isCorrect ? "text-emerald-700" : "text-rose-700"}">
+              Question ${q.id} &bull; ${isCorrect ? "Correct" : "Incorrect"}
+            </span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 mb-2">${q.question}</p>
+          <p class="text-xs text-slate-700 mb-1"><strong>Your Answer:</strong> ${q.options[chosen]}</p>
+          ${!isCorrect ? `<p class="text-xs text-emerald-800 mb-1"><strong>Correct Answer:</strong> ${q.options[q.correctIndex]}</p>` : ""}
+          <p class="text-xs text-slate-600 mt-2 pt-2 border-t border-slate-200/70"><em>Explanation:</em> ${q.explanation}</p>
+        `;
+        breakdown.appendChild(card);
+      });
+    }
+
+    function resetForNewParticipant() {
+      document.getElementById("participant-name").value = "";
+      showView("view-welcome");
+    }
+
+    // ==========================================
+    // SHARE & QR CODE MODAL
+    // ==========================================
+    function openShareModal() {
+      const currentUrl = window.location.href.split("#")[0];
+      const input = document.getElementById("share-url-input");
+      input.value = currentUrl;
+
+      const isLocalOrSandbox = currentUrl.startsWith("file:") || currentUrl.startsWith("blob:") || currentUrl.includes("googleusercontent.com") || currentUrl.includes("localhost");
+      document.getElementById("qr-warning").classList.toggle("hidden", !isLocalOrSandbox);
+
+      regenerateQR(currentUrl);
+      document.getElementById("modal-share").classList.remove("hidden");
+    }
+
+    function closeShareModal() {
+      document.getElementById("modal-share").classList.add("hidden");
+    }
+
+    function regenerateQR(url) {
+      const container = document.getElementById("qrcode-container");
+      container.innerHTML = "";
+      if (!url.trim()) return;
+      new QRCode(container, {
+        text: url.trim(),
+        width: 190,
+        height: 190,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById("share-url-input");
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      const btn = document.getElementById("btn-copy-url");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1800);
+    }
+
+    function downloadQR() {
+      const canvas = document.querySelector("#qrcode-container canvas");
+      const img = document.querySelector("#qrcode-container img");
+      const dataUrl = canvas ? canvas.toDataURL("image/png") : img ? img.src : null;
+      if (!dataUrl) return;
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "DEX-Quiz-QR-Code.png";
+      a.click();
+    }
+
+    // ==========================================
+    // ADMIN DASHBOARD & ANALYTICS
+    // ==========================================
+    function openAdminModal() {
+      document.getElementById("admin-pass-input").value = "";
+      document.getElementById("admin-pass-error").classList.add("hidden");
+      document.getElementById("modal-admin-auth").classList.remove("hidden");
+      setTimeout(() => document.getElementById("admin-pass-input").focus(), 50);
+    }
+
+    function closeAdminModal() {
+      document.getElementById("modal-admin-auth").classList.add("hidden");
+    }
+
+    function verifyAdmin() {
+      const val = document.getElementById("admin-pass-input").value;
+      if (val === ADMIN_PASSWORD) {
+        closeAdminModal();
+        loadAdminDashboard();
+        showView("view-admin");
+      } else {
+        document.getElementById("admin-pass-error").classList.remove("hidden");
+      }
+    }
+
+    function saveFirebaseUrl() {
+      const val = document.getElementById("firebase-url-input").value.trim();
+      FIREBASE_DB_URL = val;
+      localStorage.setItem("dex_firebase_url", val);
+      alert(val ? "Cloud sync URL saved! Reloading dashboard..." : "Cloud sync cleared.");
+      loadAdminDashboard();
+    }
+
+    async function fetchAllSubmissions() {
+      let localSubs = JSON.parse(localStorage.getItem("dex_quiz_submissions") || "[]");
+      if (FIREBASE_DB_URL) {
+        try {
+          const cleanUrl = FIREBASE_DB_URL.replace(/\/+$/, "");
+          const res = await fetch(`${cleanUrl}/submissions.json`);
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            const remoteSubs = Object.values(data);
+            const map = new Map();
+            [...localSubs, ...remoteSubs].forEach(s => map.set(s.id, s));
+            return Array.from(map.values());
+          }
+        } catch (err) {
+          console.warn("Could not fetch remote submissions:", err);
+        }
+      }
+      return localSubs;
+    }
+
+    async function loadAdminDashboard() {
+      document.getElementById("firebase-url-input").value = FIREBASE_DB_URL;
+      const submissions = await fetchAllSubmissions();
+      const totalUsers = submissions.length;
+
+      let totalCorrectAll = 0;
+      let totalAnswersAll = totalUsers * QUIZ_QUESTIONS.length;
+      let sumPercentages = 0;
+
+      submissions.forEach(s => {
+        totalCorrectAll += s.score;
+        sumPercentages += s.percentage;
+      });
+
+      const avgScore = totalUsers ? Math.round(sumPercentages / totalUsers) : 0;
+      const overallCorrectPct = totalAnswersAll ? Math.round((totalCorrectAll / totalAnswersAll) * 100) : 0;
+      const totalIncorrectAll = totalAnswersAll - totalCorrectAll;
+      const overallIncorrectPct = totalAnswersAll ? 100 - overallCorrectPct : 0;
+
+      document.getElementById("stat-total").textContent = totalUsers;
+      document.getElementById("stat-avg").textContent = `${avgScore}%`;
+      document.getElementById("stat-correct").textContent = `${totalCorrectAll} (${overallCorrectPct}%)`;
+      document.getElementById("stat-incorrect").textContent = `${totalIncorrectAll} (${overallIncorrectPct}%)`;
+
+      // Question-wise analytics
+      const qContainer = document.getElementById("admin-questions-container");
+      qContainer.innerHTML = "";
+
+      QUIZ_QUESTIONS.forEach((q, qIdx) => {
+        const optionCounts = new Array(q.options.length).fill(0);
+        submissions.forEach(s => {
+          const ans = s.answers[qIdx];
+          if (ans !== null && ans >= 0 && ans < optionCounts.length) {
+            optionCounts[ans]++;
+          }
+        });
+
+        const correctCount = optionCounts[q.correctIndex];
+        const correctRate = totalUsers ? Math.round((correctCount / totalUsers) * 100) : 0;
+
+        let optionsHtml = "";
+        q.options.forEach((opt, oIdx) => {
+          const count = optionCounts[oIdx];
+          const pct = totalUsers ? Math.round((count / totalUsers) * 100) : 0;
+          const isRight = oIdx === q.correctIndex;
+          optionsHtml += `
+            <div class="mb-2.5 last:mb-0">
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="${isRight ? "text-emerald-700 font-bold" : "text-slate-700"}">
+                  ${opt} ${isRight ? "✓ (Correct Answer)" : ""}
+                </span>
+                <span class="text-slate-600 font-semibold">${count} (${pct}%)</span>
+              </div>
+              <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div class="${isRight ? "bg-emerald-500" : "bg-slate-400"} h-full rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        });
+
+        const card = document.createElement("div");
+        card.className = "bg-white p-5 rounded-2xl border border-slate-200 shadow-sm";
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Q${q.id}. ${q.question}</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+              Correct Rate: ${correctRate}%
+            </span>
+          </div>
+          ${optionsHtml}
+        `;
+        qContainer.appendChild(card);
+      });
+
+      // Submissions table
+      const tbody = document.getElementById("admin-submissions-tbody");
+      tbody.innerHTML = "";
+      if (submissions.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="px-5 py-6 text-center text-slate-500 text-xs">No submissions recorded yet.</td></tr>`;
+      } else {
+        [...submissions].reverse().forEach(s => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class="px-5 py-3 font-semibold text-slate-900">${escapeHtml(s.name)}</td>
+            <td class="px-5 py-3 text-slate-700">${s.score} / ${s.total}</td>
+            <td class="px-5 py-3 font-bold text-indigo-600">${s.percentage}%</td>
+            <td class="px-5 py-3 text-xs text-slate-500">${new Date(s.timestamp).toLocaleString()}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    async function exportCSV() {
+      const submissions = await fetchAllSubmissions();
+      if (!submissions.length) {
+        alert("No submissions available to export yet.");
+        return;
+      }
+      const headers = ["Participant", "Score", "Total", "Percentage", "Timestamp", ...QUIZ_QUESTIONS.map(q => `Q${q.id}`)];
+      const rows = submissions.map(s => {
+        const ansLetters = s.answers.map(idx => (idx !== null ? ["A", "B", "C", "D"][idx] : ""));
+        return [
+          `"${String(s.name).replace(/"/g, '""')}"`,
+          s.score,
+          s.total,
+          `${s.percentage}%`,
+          `"${s.timestamp}"`,
+          ...ansLetters
+        ].join(",");
+      });
+      const csvContent = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `DEX-Quiz-Results-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+
+    function clearAllResults() {
+      if (confirm("Are you sure you want to delete all locally stored quiz submissions?")) {
+        localStorage.removeItem("dex_quiz_submissions");
+        loadAdminDashboard();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+  </script>
+</body>
+</html>
